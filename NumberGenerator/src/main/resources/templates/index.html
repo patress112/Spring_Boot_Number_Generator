@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Generator</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <!-- SEM VLOŽÍME CEZ THYMELEAF NADPIS -->
+    <h1 th:text="${pageTitle}"></h1>
+    <!-- ACTION MUSÍ BYŤ ROVNAKÁ AKO URL V @POSTMAPPING !!! --->
+    <!-- Takisto nesmieme formuláru pridať objekt generatorDTO, na ktorý sú naviazané hodnoty minNumber a maxNumber, až potom môžeme pristúpiť k týmto hodnotám cez th:field --->
+    <form class="input-group" action="/" method="post" th:object="${generatorDTO}">
+        <!--
+        V oboch input elementoch získame / prečítame hodnotu z formulára cez th:field
+        POZOR !!!
+        Keďže už máme vo form elemente th:object, v th:field už nemusíme používať ${minNumber} ale len {minNumber} (bez znaku "$") a namiesto neho použijeme "*"
+        A ak používame th:field, nemusíme používať atribút name, Thymeleaf ho nastaví automaticky
+        -->
+        <div class="input-field">
+            <label for="minNumber">Minimálne číslo:</label>
+            <input type="number"
+                   id="minNumber"
+                   placeholder="Zadaj prvé číslo"
+                   th:field="*{minNumber}" >
+        </div>
+        <div class="input-field">
+            <label for="maxNumber">Maximálne číslo:</label>
+            <input type="number"
+                   id="maxNumber"
+                   placeholder="Zadaj druhé číslo"
+                   th:field="*{maxNumber}" >
+        </div>
+        <button type="submit"
+                id="generateBtn"
+                class="generate-btn">Generate</button>
+    </form>
+
+    <!-- Pridáme podmienku cez th:if a číslo sa zobrazí len ak generatedNumber nie je null --->
+    <div id="result"
+         class="result"
+         th:if="${generatedNumber != null}"
+         th:text="${generatedNumber}"></div>
+    <div id="error" class="error"></div>
+
+
+</div>
+    <!--
+            <script th:src="@{/js/script.js}"></script>
+    -->
+</body>
+</html>
